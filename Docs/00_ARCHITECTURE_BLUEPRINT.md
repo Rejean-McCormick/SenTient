@@ -1,3 +1,7 @@
+<!-- koa-lexical-patrimony-20261223:begin -->
+> **Actualisation linguistique — 23 décembre 2026.** Pack27 initial suspendu; Pack27.1 est un plan livré dont la qualification terrain reste à recevoir. La table name de Skope et idx_name_norm sont maintenant observés. Réutiliser diK et Skope, ne pas créer un dictionnaire parallèle. Lire [l’actualisation et les instructions de reprise](ai/REPRISE_PATRIMOINE_LEXICAL_2026-12-23.md) avant ce chantier. Les contrats propriétaires, verrous, pins et décisions explicites restent prioritaires. Aucun build, test terrain, admission, activation ou publication n’est déclenché par cette note.
+<!-- koa-lexical-patrimony-20261223:end -->
+
 <!-- koa-sentient-linguistic-20261221:begin -->
 > **Cap linguistique — 21 décembre 2026 (cible candidate).** Compréhension linguistique et composition sémantique candidate; ne possède ni le dictionnaire ni le canon. Consulter [l’intégration et l’état réel](SENTIENT_LINGUISTIC_INTEGRATION.md) et [les routes de navigation IA](ai/SENTIENT_LINGUISTIC_NAVIGATION.md) avant toute nouvelle intervention sur ce sujet. Le contenu RC3 ci-dessous reste une référence d’implémentation historique; la cible stricte est l’analyse texte→connaissance candidate sans modèles entraînés à l’exécution. Le test GF réel du Pack 02 reste à obtenir.
 <!-- koa-sentient-linguistic-20261221:end -->

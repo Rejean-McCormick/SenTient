@@ -1,3 +1,7 @@
+<!-- koa-lexical-patrimony-20261223:begin -->
+> **Actualisation linguistique — 23 décembre 2026.** Pack27 initial suspendu; Pack27.1 est un plan livré dont la qualification terrain reste à recevoir. La table name de Skope et idx_name_norm sont maintenant observés. Réutiliser diK et Skope, ne pas créer un dictionnaire parallèle. Lire [le guide du patrimoine lexical et des compléments](ai/REPRISE_PATRIMOINE_LEXICAL_2026-12-23.md) avant ce chantier. Les contrats propriétaires, verrous, pins et décisions explicites restent prioritaires. Aucun build, test terrain, admission, activation ou publication n’est déclenché par cette note.
+<!-- koa-lexical-patrimony-20261223:end -->
+
 # SenTient — intégration du système linguistique kOA
 
 **Statut : orientation candidate de reprise, 21 décembre 2026.** Cette page complète les documents existants; elle ne remplace ni les contrats propriétaires, ni les pins, ni les preuves et états historiques. Aucun nouveau runtime, contrat wire ou admission livré ici.
@@ -47,3 +51,16 @@ U4 : consommer diK pour les formes/sens/candidats et Skope pour les données str
 - [Docs/08_BRANCH02_SEMANTIC_CANDIDATE_BOUNDARY.md](08_BRANCH02_SEMANTIC_CANDIDATE_BOUNDARY.md)
 - [Docs/MULTILINGUE_ARCHITECTURE.md](MULTILINGUE_ARCHITECTURE.md)
 - [Docs/CODE_A_METTRE_A_JOUR_MULTILINGUE.md](CODE_A_METTRE_A_JOUR_MULTILINGUE.md)
+
+## Sonde locale de lecture bilingue du profil DefluensCore
+
+`src/gf_review.py` utilise uniquement les liaisons Python `pgf` et deux artefacts locaux déjà compilés. Il ne lance aucun téléchargement ni compilation. Voir le profil de développement `SemantiK-Architect/profiles/defluens-core-1`, son README, la catégorie `Output` et les concrètes `DefluensCoreFre` et `DefluensCoreEng`. Utiliser Python 3.11 ou ultérieur et une liaison compatible avec les PGF de cette installation.
+
+```sh
+python -B src/gf_review.py --fr CHEMIN_FR/DefluensCore.pgf --en CHEMIN_EN/DefluensCore.pgf --limit 32
+python -B -m unittest discover -s tests -p test_gf_review.py
+```
+
+Le rapport JSON sur la sortie standard conserve les empreintes PGF, le profil demandé, les langues observées, les expressions abstraites GF, les réalisations, les analyses concurrentes et la coupure éventuelle. Les trois contrôles par langue portent sur l'attribut positif, sa négation et une action transitive au passé. La réanalyse doit retrouver l'arbre source avec ses arguments. Les autres entrées explorent un rattachement ambigu, une négation quantifiée et une phrase hors domaine. Ce profil borné ne possède aucun argument de quantité. Le texte original et ses bornes Unicode sont conservés même en cas de non-couverture. Aucun sens n'est sélectionné.
+
+Le code 0 indique la réussite des seuls allers-retours contrôlés sans coupure. Le code 1 signale une revue incomplète. Le code 2 indique une entrée invalide ou une indisponibilité technique. Aucune qualification linguistique, publication ou activation n'en découle. Cette sonde est distincte du Pack 02 attendu, des cadres sémantiques U3 et des sorties Spek. Le test d'intégration reste ignoré tant que ni `SENTIENT_PGF_FR` ni `SENTIENT_PGF_EN` n'est fourni. Configurer les deux chemins pour l'exécuter. Les autres tests emploient un double local.

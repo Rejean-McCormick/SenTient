@@ -1,3 +1,7 @@
+<!-- koa-lexical-patrimony-20261223:begin -->
+> **Actualisation linguistique — 23 décembre 2026.** Pack27 initial suspendu; Pack27.1 est un plan livré dont la qualification terrain reste à recevoir. La table name de Skope et idx_name_norm sont maintenant observés. Réutiliser diK et Skope, ne pas créer un dictionnaire parallèle. Lire [le guide du patrimoine lexical et des compléments](REPRISE_PATRIMOINE_LEXICAL_2026-12-23.md) avant ce chantier. Les contrats propriétaires, verrous, pins et décisions explicites restent prioritaires. Aucun build, test terrain, admission, activation ou publication n’est déclenché par cette note.
+<!-- koa-lexical-patrimony-20261223:end -->
+
 # Navigation IA — SenTient / SenTient et ressources linguistiques
 
 **Commencer ici uniquement pour ce chantier.** Conserver la priorité d'AGENTS, pins/locks et contrats propriétaires. La présente navigation est un index, pas une autorisation. Pour un autre chantier utiliser les routes existantes.
