@@ -1,3 +1,7 @@
+<!-- sentient-doc33-closeout:begin -->
+> **Point d’arrêt documentaire — 23 décembre 2026.** Profil strict local candidat `0.6.0` (Pack 33) qualifié sur deux fixtures privées de deux phrases P50, sans activation ni admission canonique. Voir [l'état attesté](../SENTIENT_CURRENT_STATE.md) et [le guide de reprise IA](SENTIENT_AI_HANDOVER.md). Pour le chantier strict, ces deux points d'entrée actualisent les anciens états, dates et priorités de cette page; les consignes propriétaires, contrats et pins restent prioritaires. Les notes RC3 et les anciens gates (dont l'attente historique Pack 02/27.1) sont conservés comme historique, non comme état courant du moteur strict. Aucun nouveau développement n'est lancé par cette clôture.
+<!-- sentient-doc33-closeout:end -->
+
 # SenTient — reprise du patrimoine lexical (23 décembre 2026)
 
 **Statut : passation et cible candidate, pas runtime qualifié.** L'objectif est bidirectionnel : naturel multilingue ⇄ interprétation sémantique typée ⇄ Kristal, avec réalisation SemantiK/GF. Aucun LLM, embeddings ni classificateur appris requis à l'exécution stricte. SenTient comprend et compose sous ambiguïtés ; diK possède les représentations et les identités lexicales, Skope le contexte externe, Framework/Kit et propriétaire les admissions.

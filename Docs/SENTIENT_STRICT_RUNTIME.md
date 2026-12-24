@@ -1,3 +1,7 @@
+<!-- sentient-doc33-closeout:begin -->
+> **Point d’arrêt documentaire — 23 décembre 2026.** Profil strict local candidat `0.6.0` (Pack 33) qualifié sur deux fixtures privées de deux phrases P50, sans activation ni admission canonique. Voir [l'état attesté](SENTIENT_CURRENT_STATE.md) et [le guide de reprise IA](ai/SENTIENT_AI_HANDOVER.md). Pour le chantier strict, ces deux points d'entrée actualisent les anciens états, dates et priorités de cette page; les consignes propriétaires, contrats et pins restent prioritaires. Les notes RC3 et les anciens gates (dont l'attente historique Pack 02/27.1) sont conservés comme historique, non comme état courant du moteur strict. Aucun nouveau développement n'est lancé par cette clôture.
+<!-- sentient-doc33-closeout:end -->
+
 # SenTient strict — candidat local 0.1.0 (Pack 28)
 
 ## Objectif directeur
@@ -155,3 +159,102 @@ Aucune projection implicite des autres candidats.
 Suite : rendre le contrat valeurs typées/qualificatifs natifs (Pack25)
 accessible depuis une analyse source avec conservation des portées,
 puis qualifier le cache RGL et les usages opérationnels.
+
+## Pack32 — native document discourse, proposed candidate profile 0.5.0
+
+Pack31's RGL31 report attests strict 45/45 and RGL 64/64 retained, plus
+two distinct private native cycles (documentary Italy and authored
+Mitchell fixture). Pack32 preserves the private contract; no new private
+KA/KS is allocated. The next engine layer is document-local discourse
+memory, not a new canonical graph store.
+
+New CLI:
+
+    python -B -m src.sentient_linguistic analyze-document --profile PROFILE --input DOCUMENT_JSON --out NEW_OUTPUT_DIR
+
+Profile marker: document_contract = sentient.linguistic.document/1.
+Example (authored qualification):
+
+    {"format":"sentient.linguistic.document/1","documents":[{"id":"example","language":"en","qualification_fixture":true,"text":"Jane Austen wrote Emma. She wrote Pride and Prejudice."}]}
+
+Ordinary user text omits qualification_fixture. An optional source
+requires path, sha256 and revision_url and must reproduce exact UTF-8
+document text; a fixture cannot claim documentary provenance. All input
+is bounded (1–12 documents, 24 sentences total, FR/EN, 500 characters
+per segment). Punctuation-based segmentation retains exact character
+offsets and paragraph boundaries; abbreviations and complex boundaries
+remain limitations. No interpretation of a whole document is implied
+merely by passing a batch of sentences.
+
+The optional document-mode native analysis records UsePron and
+singular demonstrative/definite DetCN witnesses separately. It prevents
+reference-shaped surface probes and strict slots from masquerading as
+named entities. Existing analyze/private-cycle behavior is unchanged.
+discourse.py creates local candidate referents from native affirmative
+roles and limited predicative lexical hints, retains prior mentions in a
+bounded six-sentence window, and produces links only to earlier mentions
+in the same document. Identical observed surface and role grouping is
+hypothetical, not identity equivalence. No gender, number/personhood or
+specific subtype approval is inferred. No learned model, hardcoded QID
+or prior historical selection at runtime.
+
+A contextual lookup frame is separate from the source frame: e.g. an
+observed "She" reference and an observed antecedent "Jane Austen" have
+distinct exact spans. The contextual query may test author relations using
+the antecedent's surface; it must not replace the original text or claim
+a new GF source witness. Each external pair states whether the external
+candidate was also observed in an earlier role within the current window.
+Other candidates and no-prior-evidence cases remain visible. Neither a
+single compatible candidate nor graph support selects an identity.
+
+Output: DOCUMENT_SEGMENTS.json, sentence_analysis/RGL_ANALYSIS.json,
+DISCOURSE_CANDIDATES.json, CONTEXT_LEXICAL_FEDERATION.json, SUMMARY.json.
+The installer writes DISCOURSE_QUALIFICATION.json and retains the
+baseline sentence regression comparison and prior private receipts.
+Qualification inputs are authored fixtures, not documentary entailment.
+Required fresh gates: EN and FR shared external candidate continuity;
+explicit ambiguous and unbound-reference controls; no positive
+negative/question or cross-document/future links. Other coverage may be
+partial. No document projection/private-cycle authorization in this
+format; no native assertion may be built from contextual substitutions.
+
+Next: strengthen type, gender/number, event and operator semantics from
+attested resources; extend discourse to literals and qualifiers using
+existing native Pack25 contracts; qualify actual documentary paragraphs
+and cross-sentence projection with multi-span native evidence.
+
+### Discourse qualification resume (Pack 32.2)
+
+The sentence and document routes share the same pinned Skope `_norm`
+normalizer. A sealed qualification replay may reuse previously completed
+native analyses only after checking the source archive, input and profile
+receipts and current resource snapshot. It records that native evidence
+was reused; contextual joins are performed anew. Ordinary
+`analyze-document` calls perform fresh native sentence analysis, not
+a replay of the qualification corpus. No contextual candidate is an
+admitted native Kristal or a selected antecedent.
+
+### Private paragraph fixture qualification (Pack 33)
+
+Profile 0.6.0 adds a separate, explicitly authorized
+`private-paragraph-fixture` candidate route. It does not modify ordinary
+sentence or document analysis. For an exact authored test paragraph of
+two sentences (maximum 500 characters), a manifest selects two observed
+P50 triples, one native direct witness and one native contextual link.
+Both assertions must share the same observed author candidate. The
+second proof quotes the entire paragraph, so the source contains both
+the antecedent and the pronoun. A single native private batch is built
+and checked for distinct KA/KS and a shared native KQ. No new owner
+identity, identity-selection rule or documentary approval is inferred.
+
+Usage (only after the private qualification passes):
+`
+python -B -m src.sentient_linguistic private-paragraph-fixture --profile PROFILE --input DOCUMENT_JSON --selection SELECTION_JSON --out NEW_OUTPUT --authorize-private-paragraph-fixture
+`
+
+The action requires an explicit selection with exact paragraph SHA and
+native witness/link/context IDs; it fails closed on a missing or
+ambiguous link. This is not arbitrary document admission. The generated
+paragraph surfaces are ordered concatenations of individually checked
+native SemantiK sentences, not a native discourse planner and not a
+general paragraph inverse. All fixtures remain isolated and provisional.

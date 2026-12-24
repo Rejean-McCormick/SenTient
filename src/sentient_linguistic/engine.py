@@ -5,7 +5,7 @@ from pathlib import Path
 from .contracts import *
 from .syntax import frame,compile_source,witness
 from .resources import Indexed,readonly,verify,v6,grade_pairs
-from .normalizer import native_normalizer
+from .normalizer import skope_normalizer
 from .federation import federate
 from .wordnet_supply import observe
 from .rgl_bridge import run as run_rgl
@@ -18,7 +18,7 @@ def fresh_out(path,profile):
     p.mkdir(parents=True,exist_ok=False)
     return p
 
-def analyze(input_path,profile_path,output,enable_rgl=True):
+def analyze(input_path,profile_path,output,enable_rgl=True,document_mode=False):
     profile=read(profile_path);verify(profile)
     inputs=validate_inputs(input_path);out=fresh_out(output,profile)
     summary={'status':'blocked','authority':'none','production_authorized':False,'learned_models_runtime':False,'runtime_activation':False,'owner_snapshot_checks_passed':False,'verification_scope':'analysis_only','private_native_projection_qualified':False}
@@ -26,6 +26,10 @@ def analyze(input_path,profile_path,output,enable_rgl=True):
         rows=[]
         for r in inputs:
             f,reason=frame(r)
+            if document_mode and f:
+                from .discourse import reference_surface
+                if any(reference_surface(f[k]['term'],r['language']) for k in ('subject','object')):
+                    f=None;reason='document_reference_requires_native_discourse_witness'
             rows.append({'input':r,'frame':f,'status':'deferred','reason':reason,'native_witness':None,'relations':[],'identity_selected':False,'admission':'not_requested'})
         fs=[r['frame'] for r in rows if r['frame']]
         if fs:
@@ -34,7 +38,7 @@ def analyze(input_path,profile_path,output,enable_rgl=True):
                 if r['frame']:
                     r['native_witness']=witness(profile['gf']['path'],pgf,r['frame'])
                     if r['native_witness']['status']!='pass':r['reason']='native_surface_not_uniquely_replayed'
-        normal=native_normalizer(Path(profile['normalizer']),'_norm')
+        normal=skope_normalizer(Path(profile['normalizer']))
         terms=[(r['frame'][role]['term'],r['input']['language']) for r in rows if r['native_witness'] and r['native_witness']['status']=='pass' for role in ('subject','object')]
         lexical,lex_report=federate(profile,terms,out)
         dump(out/'LEXICAL_FEDERATION.json',lex_report)
@@ -71,7 +75,7 @@ def analyze(input_path,profile_path,output,enable_rgl=True):
         summary['federated_sense_supported_pairs']=sum(any('not_equivalence' in e.get('route','') for e in evidence(p)) for p in allpairs)
         summary['wordnet_source_routes']={k:v['status'] for k,v in wn['languages'].items()}
         summary['lexical_routes']={k:v['status'] for k,v in lex_report['routes'].items()}
-        rgl=run_rgl(profile,inputs,rows,wn,out,normal) if enable_rgl else {'status':'strict_only_requested','rows':[]}
+        rgl=run_rgl(profile,inputs,rows,wn,out,normal,document_mode=document_mode) if enable_rgl else {'status':'strict_only_requested','rows':[]}
         rgl_by={r['input_id']:r for r in rgl['rows']}
         for r in rows:
             ar=rgl_by.get(r['input']['id'],{})

@@ -1,3 +1,7 @@
+<!-- sentient-doc33-closeout:begin -->
+> **Point d’arrêt documentaire — 23 décembre 2026.** Profil strict local candidat `0.6.0` (Pack 33) qualifié sur deux fixtures privées de deux phrases P50, sans activation ni admission canonique. Voir [l'état attesté](SENTIENT_CURRENT_STATE.md) et [le guide de reprise IA](ai/SENTIENT_AI_HANDOVER.md). Pour le chantier strict, ces deux points d'entrée actualisent les anciens états, dates et priorités de cette page; les consignes propriétaires, contrats et pins restent prioritaires. Les notes RC3 et les anciens gates (dont l'attente historique Pack 02/27.1) sont conservés comme historique, non comme état courant du moteur strict. Aucun nouveau développement n'est lancé par cette clôture.
+<!-- sentient-doc33-closeout:end -->
+
 <!-- koa-lexical-patrimony-20261223:begin -->
 > **Actualisation linguistique — 23 décembre 2026.** Pack27 initial suspendu; Pack27.1 est un plan livré dont la qualification terrain reste à recevoir. La table name de Skope et idx_name_norm sont maintenant observés. Réutiliser diK et Skope, ne pas créer un dictionnaire parallèle. Lire [le guide du patrimoine lexical et des compléments](ai/REPRISE_PATRIMOINE_LEXICAL_2026-12-23.md) avant ce chantier. Les contrats propriétaires, verrous, pins et décisions explicites restent prioritaires. Aucun build, test terrain, admission, activation ou publication n’est déclenché par cette note.
 <!-- koa-lexical-patrimony-20261223:end -->

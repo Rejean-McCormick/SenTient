@@ -1,3 +1,7 @@
+<!-- sentient-doc33-closeout:begin -->
+> **Point d’arrêt documentaire — 23 décembre 2026.** Profil strict local candidat `0.6.0` (Pack 33) qualifié sur deux fixtures privées de deux phrases P50, sans activation ni admission canonique. Voir [l'état attesté](SENTIENT_CURRENT_STATE.md) et [le guide de reprise IA](ai/SENTIENT_AI_HANDOVER.md). Pour le chantier strict, ces deux points d'entrée actualisent les anciens états, dates et priorités de cette page; les consignes propriétaires, contrats et pins restent prioritaires. Les notes RC3 et les anciens gates (dont l'attente historique Pack 02/27.1) sont conservés comme historique, non comme état courant du moteur strict. Aucun nouveau développement n'est lancé par cette clôture.
+<!-- sentient-doc33-closeout:end -->
+
 <!-- koa-sentient-linguistic-20261221:begin -->
 > **Cap linguistique — 21 décembre 2026 (cible candidate).** Compréhension linguistique et composition sémantique candidate; ne possède ni le dictionnaire ni le canon. Consulter [l’intégration et l’état réel](SENTIENT_LINGUISTIC_INTEGRATION.md) et [les routes de navigation IA](ai/SENTIENT_LINGUISTIC_NAVIGATION.md) avant toute nouvelle intervention sur ce sujet. Le contenu RC3 ci-dessous reste une référence d’implémentation historique; la cible stricte est l’analyse texte→connaissance candidate sans modèles entraînés à l’exécution. Le test GF réel du Pack 02 reste à obtenir.
 <!-- koa-sentient-linguistic-20261221:end -->

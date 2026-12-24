@@ -52,8 +52,9 @@ def semantic_ir(n,registry,terminal,category):
     return {'format':'sentient.semantic-ir/0.23-preview','root_ast':n,'force':force,'source_terminal':terminal,'category':category,
         'scoped_clauses':scopes,'predications':pred,'quantifier_nodes':quant,'relations_and_attachments':rels,'lexical_observations':lexical(n,registry),
         'unhandled_nodes':unknown,'meta_present':has_meta(n),'authority':'none','canonical_projection':None}
-def simple_np(n):
+def simple_np(n,discourse=False):
     """Return atomic name or nominal content with exact syntactic wrapper recorded."""
+    if discourse and isf(n,'UsePron',1):return n,'discourse_pronoun'
     if isf(n,'UsePN',1):return n,'proper_name'
     if isf(n,'MassNP',1):
         c=a(n)[0]
@@ -61,6 +62,8 @@ def simple_np(n):
         if isf(c,'UseN',1) or isf(c,'AdjCN',2):return c,'bare_nominal'
     if isf(n,'DetCN',2):
         d,c=a(n)
+        if discourse and isf(d,'DetQuant',2) and f(a(d)[1])=='NumSg' and f(a(d)[0]) in ('DefArt','this_Quant','that_Quant') and simple_cn(c):
+            return n,'discourse_nominal_reference'
         if isf(d,'DetQuant',2) and f(a(d)[1])=='NumSg' and f(a(d)[0]) in ('DefArt','IndefArt') and (isf(c,'UseN',1) or isf(c,'AdjCN',2)):
             return c,'determined_singular_nominal'
     if isf(n,'languageNP',1):return n,'rgl_language_np'
@@ -176,7 +179,7 @@ def author_of(v,reg):
             return a(pp)[1]
     if not isf(v,'UseComp',1) or not isf(a(v)[0],'CompNP',1):return None
     return relational_np(a(a(v)[0])[0],reg,'author')
-def frames(n,registry,terminal,category):
+def frames(n,registry,terminal,category,discourse=False):
     """Explicit structural alternatives. Require plain finite affirmative matrix clause."""
     c=clause(n)
     if terminal not in ('.',None) or category not in ('S','Utt') or not c or f(c['pol'])!='PPos' or has_meta(n):return []
@@ -185,36 +188,37 @@ def frames(n,registry,terminal,category):
     t=f(a(c['temp'])[0])
     if t not in ('TPres','TPast'):return []
     if not isf(c['cl'],'PredVP',2):return []
-    su,v=a(c['cl']);sr=simple_np(su)
+    np=lambda x:simple_np(x,discourse=discourse)
+    su,v=a(c['cl']);sr=np(su)
     if names(n)&{'no_Quant','not_Predet','PNeg','n_units_AP','ComplVS','ComplVQ','ComplVV'}:return []
     def item(props,kind,sub,ob,subshape,obshape,detail):
         return {'properties':props,'kind':kind,'subject_node':sub,'object_node':ob,'subject_shape':subshape,'object_shape':obshape,'detail':detail,
             'tense_operator':t,'anteriority_operator':anterior,'polarity':'PPos','authority':'none','semantic_hypothesis_only':True}
     out=[]
     if anterior=='ASimul' and isf(v,'UseComp',1) and isf(a(v)[0],'CompNP',1):
-        obj=simple_np(a(a(v)[0])[0])
+        obj=np(a(a(v)[0])[0])
         if obj:
             for kind,props in [('author',['P50']),('official',['P37'])]:
                 ref=relational_np(su,registry,kind)
-                node=simple_np(ref) if ref else None
+                node=np(ref) if ref else None
                 if node:out.append(item(props,kind+'_nominal_direct',node[0],obj[0],node[1],obj[1],'explicit nominal relation with possessive or of-complement'))
     if not sr:return out
     cc=class_comp(v)
     if cc and anterior=='ASimul':out.append(item(['P31','P279'],'nominal_classification',sr[0],cc[0],sr[1],cc[1],'instance_vs_subclass_unresolved'))
     ov=official_vp(v,registry)
     if ov and anterior=='ASimul':
-        o=simple_np(ov[0])
-        if o and o[1] in ('proper_name','rgl_language_np','composed_name_or_modified_np'):
+        o=np(ov[0])
+        if o and o[1] in ('proper_name','rgl_language_np','composed_name_or_modified_np','discourse_pronoun','discourse_nominal_reference'):
             out.append(item(['P37'],'official_language_inverse',o[0],sr[0],o[1],sr[1],ov[1]+'; country -> language, sense and identity unresolved'))
     ao=author_of(v,registry) if anterior=='ASimul' else None
     if ao:
-        obj=simple_np(ao)
+        obj=np(ao)
         if obj:out.append(item(['P50'],'author_nominal_inverse',obj[0],sr[0],obj[1],sr[1],'work -> author; nominal authorship'))
     av=author_vp(v,registry)
     if av:
-        ag=simple_np(av[0])
+        ag=np(av[0])
         if ag:out.append(item(['P50'],'write_agent',sr[0],ag[0],sr[1],ag[1],av[1]))
     if isf(v,'ComplSlash',2) and slash_write(a(v)[0],registry):
-        obj=simple_np(a(v)[1])
+        obj=np(a(v)[1])
         if obj:out.append(item(['P50'],'write_active_inverse',obj[0],sr[0],obj[1],sr[1],'written work -> author'))
     return out

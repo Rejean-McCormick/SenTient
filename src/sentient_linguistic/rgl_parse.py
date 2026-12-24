@@ -34,13 +34,34 @@ def spans(forms,text):
         for p in find_surface(text,t):out[(p['start'],p['end'])]=p
     return list(out.values())
 
-def analyze(row,driver,registry):
+def analyze(row,driver,registry,document_mode=False):
     text=row['source_text'];cat,end,trees,attempts=driver.parse(text);b,_=body(text)
     witnesses=[];groups={};exact=[];tested=0
     # Group structural frames before expensive GF calls; preserve all candidates.
     for t,n in trees.items():
         for fr in frames(n,registry,end,cat):
             k=canon(fr);groups.setdefault(k,{'frame':fr,'trees':[]})['trees'].append((t,n))
+    reference_witnesses=[];reference_groups={};reference_exact=[]
+    if document_mode:
+        for t,n in trees.items():
+            for fr in frames(n,registry,end,cat,discourse=True):
+                if not any(fr[k].startswith('discourse_') for k in ('subject_shape','object_shape')):continue
+                k=canon(fr);reference_groups.setdefault(k,{'frame':fr,'trees':[]})['trees'].append((t,n))
+        for g in list(reference_groups.values())[:16]:
+            fr=g['frame']
+            if time.monotonic()>driver.deadline:break
+            if fr['tense_operator']!='TPres' and fr['properties']!=['P50']:continue
+            ss=spans(driver.lin(fr['subject_node']),text);os=spans(driver.lin(fr['object_node']),text)
+            if not ss or not os:continue
+            for t,n in g['trees'][:3]:
+                if not any(surface(y)==surface(b) for y in driver.lin(n)):continue
+                ir=semantic_ir(n,registry,end,cat)
+                if ir['force']!='declarative_surface' or ir['meta_present']:continue
+                reference_exact.append(t)
+                for sub,obj in itertools.product(ss,os):
+                    if max(sub['start'],obj['start'])<min(sub['end'],obj['end']):continue
+                    reference_witnesses.append({'frame':fr,'subject_span':sub,'object_span':obj,'tree':t,'semantic_ir':ir,'surface_witness':True,'authority':'none'})
+                break
     # Whole-tree verification then native role span. Do not infer facts from lexical probes.
     for g in list(groups.values())[:24]:
         fr=g['frame']
@@ -68,5 +89,6 @@ def analyze(row,driver,registry):
     controls=[]
     for t in exact[:8]:
         n=trees[t];c=clause(n);controls.append({'tree':t,'polarity':f(c['pol']) if c else None,'category':cat})
-    return {'sentence_id':row['sentence_id'],'language':row['language'],'source_text':text,'attempts':attempts,'native_tree_count':len(trees),'structural_groups':len(groups),'groups_budget_limited':len(groups)>24,'tested_frames':tested,'exact_tree_witnesses':sorted(set(exact)),'operator_observations':controls,'role_witnesses':witnesses,'enumeration_exhaustive':False,'authority':'none'}
-
+    result={'sentence_id':row['sentence_id'],'language':row['language'],'source_text':text,'attempts':attempts,'native_tree_count':len(trees),'structural_groups':len(groups),'groups_budget_limited':len(groups)>24,'tested_frames':tested,'exact_tree_witnesses':sorted(set(exact)),'operator_observations':controls,'role_witnesses':witnesses,'enumeration_exhaustive':False,'authority':'none'}
+    if document_mode:result.update(discourse_reference_witnesses=reference_witnesses,discourse_reference_exact_trees=sorted(set(reference_exact)),discourse_reference_group_count=len(reference_groups),discourse_reference_groups_limited=len(reference_groups)>16)
+    return result

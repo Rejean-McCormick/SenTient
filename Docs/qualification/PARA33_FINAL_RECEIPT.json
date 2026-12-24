@@ -1,0 +1,107 @@
+{
+  "baseline": {
+    "analysis_modules_unchanged": true,
+    "reexecuted": false,
+    "rgl_retained": 64,
+    "source_report_sha256": "c9feca18084a96eaf59b9bc5e71a71be01aff513a4bfbbd097a0fd082dc15de9",
+    "strict_retained": 45
+  },
+  "canonical_owner_artifacts_modified": false,
+  "closure_pack_runs_no_engine_or_native_qualification": true,
+  "controls": {
+    "cross_document_future_or_selection_violations": 0,
+    "english_nominal_native_reference_rows": 1,
+    "french_nominal_native_reference_rows": 0,
+    "negative_context_violations": 0,
+    "no_antecedent_never_bound": true
+  },
+  "derived_documentary_receipt": true,
+  "discourse": {
+    "ambiguous_links": 1,
+    "canon_write": false,
+    "contextual_hypotheses": 7,
+    "contextual_hypotheses_with_edges": 6,
+    "contextual_hypotheses_with_shared_external_candidate": 6,
+    "contextual_supported_pairs": 48,
+    "documentary_entailment": "not_established",
+    "documents": 10,
+    "learned_models_runtime": false,
+    "native_reference_rows": 8,
+    "private_allocations": 0,
+    "private_projection_eligible": false,
+    "production_allocations": 0,
+    "production_authorized": false,
+    "reference_links": 8,
+    "runtime_activation": false,
+    "segments": 22,
+    "selected_referents": 0,
+    "single_candidate_links": 5,
+    "status": "document_discourse_candidates_observed",
+    "unresolved_links": 2
+  },
+  "format": "sentient.documentation.qualification-receipt/1",
+  "gates": {
+    "owner_checkout_and_private_resources": "pass",
+    "prior_discourse_qualification": "pass",
+    "private_paragraph_native_cycle": "pass",
+    "tests": "pass"
+  },
+  "git_write": false,
+  "native_documentary_builder": {
+    "assertions": 4,
+    "deferred": 0,
+    "independent_qualification": "NOT_ESTABLISHED",
+    "proofs": 4,
+    "publication_authorized": false,
+    "status": "BUILT_PRIVATE"
+  },
+  "native_private": {
+    "canon_write": false,
+    "independent_entailment": "not_established",
+    "native_discourse_planner": false,
+    "natural_pass": 8,
+    "paragraph_realizations": 4,
+    "paragraphs": 2,
+    "private_KA": 4,
+    "private_KS": 4,
+    "production_allocations": 0,
+    "production_authorized": false,
+    "qualification_fixture_only": true,
+    "runtime_activation": false,
+    "semantic_owner_approval": false,
+    "shared_native_entity_links": 2,
+    "status": "private_paragraph_fixture_native_cycle_qualified",
+    "typed_pass": 8
+  },
+  "original_report": {
+    "filename": "SenTient_Paragraph_Native_Cycle_Report_PARA33-20261223-181639-7b1a4db9.zip",
+    "run_id": "PARA33-20261223-181639-7b1a4db9",
+    "sha256": "7f701a7c737e8b733e54951dcb88bc9229e153ad3d5b04cd3680e068d0ebffa0"
+  },
+  "owner_checkout_status": "compatible_owner_checkout",
+  "profile": "strict-0.6.0",
+  "snapshot": {
+    "filename": "kOA_SMARTDUMP_18078506-6bcd-4b11-81d9-3e9da9ce1928.zip",
+    "sen_commit": "ab8f015306435d556f97ad438cb172d75cf4f623",
+    "sha256": "1bae42350ce143b20df118fad73a19e0286abbb677a62b09049e50477f9dfcc9"
+  },
+  "source_members": [
+    "SUMMARY.json",
+    "tests.log",
+    "upgrade_tests.log",
+    "OWNER_CHECK_END.json",
+    "private_paragraph/SUMMARY.json",
+    "private_paragraph/analysis/SUMMARY.json",
+    "private_paragraph/DISCOURSE_QUALIFICATION.json",
+    "private_paragraph/PARAGRAPH_NATIVE_LINKS.json",
+    "private_paragraph/NATIVE_DOCUMENTARY_RESULT.json",
+    "private_paragraph/PARAGRAPH_REALIZATIONS.json"
+  ],
+  "status": "native_paragraph_fixture_runtime_installed_candidate_only",
+  "tests": {
+    "failures_reported": 0,
+    "installer_and_guard": 19,
+    "linguistic": 54
+  },
+  "updated_runtime_files_this_run": 0
+}

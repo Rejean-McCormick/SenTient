@@ -1,3 +1,7 @@
+<!-- sentient-doc33-closeout:begin -->
+> **Point d’arrêt documentaire — 23 décembre 2026.** Profil strict local candidat `0.6.0` (Pack 33) qualifié sur deux fixtures privées de deux phrases P50, sans activation ni admission canonique. Voir [l'état attesté](../SENTIENT_CURRENT_STATE.md) et [le guide de reprise IA](SENTIENT_AI_HANDOVER.md). Pour le chantier strict, ces deux points d'entrée actualisent les anciens états, dates et priorités de cette page; les consignes propriétaires, contrats et pins restent prioritaires. Les notes RC3 et les anciens gates (dont l'attente historique Pack 02/27.1) sont conservés comme historique, non comme état courant du moteur strict. Aucun nouveau développement n'est lancé par cette clôture.
+<!-- sentient-doc33-closeout:end -->
+
 # Entrée IA : SenTient strict
 
 1. Lire les instructions racine AGENTS.md et les index Docs/ai existants. Ce document est un complément, pas un remplacement.
@@ -44,3 +48,38 @@ NATIVE_SEMANTIK_ROUNDTRIPS. La fixture authored_test_fixture est une
 qualification technique distincte avec URN; ne jamais la traiter
 comme document externe. Le strict historique reste indépendant.
 Le projet n'est pas encore en production; aucune auto-admission.
+
+**Pack32** — read discourse.py, rgl_semantics.py, rgl_parse.py and
+the optional document-mode branch of rgl_bridge.py. The RGL31 report is
+qualified: both private cycles, 45/45 strict and 64/64 RGL candidates
+retained. Profile 0.5.0 is only installed after its own qualification.
+Read DISCOURSE_QUALIFICATION.json, documents/DOCUMENT_SEGMENTS.json,
+documents/sentence_analysis/RGL_ANALYSIS.json,
+documents/DISCOURSE_CANDIDATES.json and REGRESSION_COMPARISON.json.
+The new CLI analyze-document is independent of private-cycle; original
+reference and antecedent spans remain distinct, and contextual lookup
+does not authorize documentary projection. All 10 qualification
+paragraphs are authored fixtures. Native pronoun/nominal witnesses
+are separate from opaque PN probes. Preserve ambiguity, unknown gender,
+scope, bounds, source receipts and prior-versus-current external
+candidate continuity. Never inject the expected names/QIDs from the
+installer into runtime; never claim documentary entailment or general
+discourse comprehension based on this bounded corpus.
+
+For a resumed qualification, inspect `RESUME_RECEIPT.json` and
+`sealed_DISC321/` before interpreting the native evidence. Inspect
+`documents/DISCOURSE_COMPOSED_UNGROUNDED.json` separately from
+`documents/DISCOURSE_CANDIDATES.json`: the first is pre-lookup memory,
+the second carries fresh indexed context. The normalizer is shared via
+`normalizer.skope_normalizer`; never substitute a guessed function name,
+replace the Skope owner file, or build a new index to bypass a lock.
+
+**Pack33** — `paragraph_cycle.py` is a separate, authorized, authored
+two-sentence fixture path. Inspect `PARAGRAPH_TRIAL_SELECTION_RECEIPT.json`,
+`NATIVE_INPUT_BATCH.json`, `PRIVATE_NATIVE_BATCH.json`,
+`PARAGRAPH_NATIVE_LINKS.json`, `FULL_TYPED_GF_ROUNDTRIPS.json`,
+`NATIVE_SEMANTIK_ROUNDTRIPS.json` and `PARAGRAPH_REALIZATIONS.json`
+inside `private_paragraph/`. The contextual source quote is the whole
+paragraph, not a fabricated sentence with a substituted subject. Selections
+are test parameters only; do not insert them into the ordinary analyzer.
+Do not claim natural output is a native multi-statement discourse planner.

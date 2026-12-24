@@ -38,3 +38,8 @@ def native_normalizer(path,name):
         require(isinstance(fn(v),str),'normalizer returned non-text')
     return fn
 
+
+
+def skope_normalizer(path):
+    """Single shared owner index normalization entry point."""
+    return native_normalizer(path, '_norm')

@@ -2,7 +2,7 @@
 RGL witnesses supplement, never silently replace, the strict documentary route.
 """
 from __future__ import annotations
-import collections,contextlib,json,re,time,shutil
+import collections,contextlib,copy,json,re,time,shutil
 from pathlib import Path
 from .contracts import require,digest,dump,exact
 from .syntax import OP
@@ -15,13 +15,16 @@ from .federation import federate
 def scope_veto(text):
     return text.endswith(('?','!')) or bool(OP.search(text))
 
-def span_probes(inputs,strict,lang,limit=240):
+def span_probes(inputs,strict,lang,limit=240,document_mode=False):
     """Source-only name hypotheses with exact spans; no QID or predicate supplied."""
     ev=collections.defaultdict(list)
     by={x['input']['id']:x for x in strict}
     joins={'de','du','des','d','of','the','with','and','et','la','le','les','van','von'}
     def add(r,start,end,route):
         t=r['text'][start:end]
+        if document_mode:
+            from .discourse import reference_surface
+            if reference_surface(t,lang) or t.casefold() in ('he','she','it','they','this','that','the','il','elle','ils','elles','ce','cet','cette','ces','le','la','les'):return
         if not 1<=len(t)<=100 or not 1<=len(words(t))<=8 or not any(c.isalpha() for c in t) or not all(c.isalnum() or c.isspace() or c in "-'’." for c in t):return
         e={'input_id':r['id'],'start':start,'end':end,'text':t,'route':route}
         if e not in ev[t]:ev[t].append(e)
@@ -71,7 +74,7 @@ def hypotheses(row,ar,capacity=12):
         except (ValueError,KeyError,TypeError):invalid+=1
     return list(by.values())[:capacity],max(0,len(by)-capacity)+invalid
 
-def run(profile,inputs,strict,wn,out,normal):
+def run(profile,inputs,strict,wn,out,normal,document_mode=False):
     cfg=profile.get('native_rgl')
     if not cfg:return {'status':'not_configured','rows':[],'authority':'none'}
     result={'status':'deferred','authority':'none','rows':[],'private_projection_authorized':False,'grammar_exhaustive':False,'compile':{}}
@@ -90,7 +93,7 @@ def run(profile,inputs,strict,wn,out,normal):
             supply=wn['languages'].get(l,{})
             if supply.get('status')!='source_groups_observed':
                 result['compile'][l]={'status':'deferred_wordnet_source'};continue
-            probes,omitted=span_probes(inputs,strict,l)
+            probes,omitted=span_probes(inputs,strict,l,document_mode=document_mode)
             entries=supply['selected']+probes
             pgf,active,info=compile_groups(gf,work,folder,l,entries)
             result['compile'][l]={**info,'wordnet_expression_groups':len(supply['selected']),'source_span_probes':len(probes),'omitted_probe_budget':omitted,'deferred_wordnet_groups':len(supply['deferred'])}
@@ -102,16 +105,25 @@ def run(profile,inputs,strict,wn,out,normal):
         by={r['input']['id']:r for r in strict}
         prioritized=sorted(inputs,key=lambda x:(bool(by[x['id']]['relations'] and by[x['id']]['status']=='candidate_review_required'),scope_veto(x['text']),x['id']))
         global_deadline=time.monotonic()+min(600,int(cfg.get('analysis_seconds',420)))
+        doc_cache={}
         for r in prioritized:
             row={'input_id':r['id'],'language':r['language'],'text':r['text'],'scope_veto':scope_veto(r['text']),'status':'deferred','hypotheses':[]}
             if r['language'] not in grammars:row['reason']='grammar_unavailable'
-            elif time.monotonic()>=global_deadline:row['reason']='global_analysis_budget_exhausted'
+            elif time.monotonic()>=global_deadline and not (document_mode and (r['language'],r['text']) in doc_cache):row['reason']='global_analysis_budget_exhausted'
             else:
                 pgf,registry=grammars[r['language']];con='Sen22'+('Fre' if r['language']=='fr' else 'Eng')+'C'
                 try:
-                    driver=Driver(gf,pgf,work,con,min(global_deadline,time.monotonic()+45))
-                    ar=parse_native({'sentence_id':r['id'],'language':r['language'],'source_text':r['text']},driver,registry)
+                    key=(r['language'],r['text'])
+                    if document_mode and key in doc_cache:
+                        ar=copy.deepcopy(doc_cache[key]);ar['same_batch_reused_from']=ar['sentence_id'];ar['sentence_id']=r['id']
+                    else:
+                        driver=Driver(gf,pgf,work,con,min(global_deadline,time.monotonic()+45))
+                        ar=parse_native({'sentence_id':r['id'],'language':r['language'],'source_text':r['text']},driver,registry,document_mode=document_mode)
+                        if document_mode and (ar['exact_tree_witnesses'] or ar.get('discourse_reference_exact_trees')):doc_cache[key]=copy.deepcopy(ar)
                     h,limited=hypotheses(r,ar)
+                    if document_mode:
+                        from .discourse import reference_surface
+                        h=[x for x in h if not any(reference_surface(x['frame'][k]['term'],r['language']) for k in ('subject','object'))]
                     row.update(status='native_rgl_observed',analysis=ar,hypotheses=h,deferred_frame_count=limited)
                     print('RGL',r['id'],'trees',ar['native_tree_count'],'exact',len(ar['exact_tree_witnesses']),'frames',len(h),flush=True)
                 except Exception as e:row['reason']=str(e)
